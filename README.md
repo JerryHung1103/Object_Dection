@@ -1,15 +1,103 @@
-## Usage Instructions
+# Real-time Object Detection (Webcam)
 
-Follow these steps to set up and run the application:
+Webcam object detection demo using **Facebook DETR** (ResNet-50) via Hugging Face Transformers, OpenCV, and PyTorch.
 
-1. Make sure you are in the current directory.
+Draws bounding boxes and class labels on each live frame. Press `q` to quit.
 
-2. Create a virtual environment using the following command: <code>python -m venv .venv</code>
+> Repo name spelling: `Object_Dection` (historical). Functionally this is **object detection**.
 
-3. Activate the virtual environment: <code>.venv\Scripts\activate</code>
+---
 
-4. Install the required packages by running: <code> pip install -r requirements.txt</code>
+## Highlights
 
-5. Run the script `objectdetection.py`: <code>python objectdetection.py</code>
+| Area | Details |
+|------|---------|
+| **Model** | `facebook/detr-resnet-50` (DETR) |
+| **Input** | Default webcam (`cv2.VideoCapture(0)`) |
+| **Output** | Live OpenCV window with boxes + labels |
+| **Device** | Auto CUDA if available, otherwise CPU |
 
-**Notes:** This application utilizes CUDA 10.2.
+---
+
+## Demo flow
+
+```
+Webcam frame
+    → OpenCV (BGR → RGB) → PIL Image
+    → DETR processor + model
+    → Post-process (threshold 0.7)
+    → Draw boxes / labels → display
+```
+
+---
+
+## Requirements
+
+- Python 3.9+
+- Webcam
+- GPU optional (CUDA speeds up inference a lot)
+
+---
+
+## Setup
+
+```bash
+git clone https://github.com/JerryHung1103/Object_Dection.git
+cd Object_Dection
+
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+If your PyTorch / CUDA build differs from the pinned wheels in `requirements.txt`, install a matching build from [pytorch.org](https://pytorch.org/get-started/locally/) first, then install the rest:
+
+```bash
+pip install transformers opencv-python pillow
+```
+
+---
+
+## Run
+
+```bash
+python objectdetection.py
+```
+
+- Focus the video window and press **`q`** to exit.
+- Confidence threshold is `0.7` (edit in `objectdetection.py` if needed).
+
+Check your device:
+
+```bash
+python test.py
+```
+
+---
+
+## Project layout
+
+```
+Object_Dection/
+├── objectdetection.py   # Main webcam loop
+├── test.py              # Device / CUDA smoke check
+└── requirements.txt
+```
+
+---
+
+## Possible next steps
+
+- Switch to a lighter model (e.g. YOLO) for higher FPS on CPU
+- Add CLI flags for camera index, threshold, and device
+- Save annotated frames or stream to a web UI
+
+---
+
+## License
+
+Personal learning project built on open Hugging Face / Facebook DETR weights.
